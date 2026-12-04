@@ -1,0 +1,72 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "cwd": "${workspaceFolder}"
+  },
+  "tasks": [
+    {
+      "label": "Docker: старт движка",
+      "detail": "docker desktop start",
+      "type": "shell",
+      "command": "docker desktop start",
+      "problemMatcher": []
+    },
+    {
+      "label": "Docker: стоп движка",
+      "detail": "docker desktop stop",
+      "type": "shell",
+      "command": "docker desktop stop",
+      "problemMatcher": []
+    },
+    {
+      "label": "WSL: выключить VM (освободить RAM)",
+      "detail": "wsl --shutdown",
+      "type": "shell",
+      "command": "wsl --shutdown",
+      "problemMatcher": []
+    },
+    {
+      "label": "Compose: поднять БД (5433)",
+      "detail": "docker compose -f docker-compose-local.yaml up -d",
+      "type": "shell",
+      "command": "docker compose -f docker-compose-local.yaml up -d",
+      "problemMatcher": []
+    },
+    {
+      "label": "Compose: остановить",
+      "detail": "docker compose -f docker-compose-local.yaml down",
+      "type": "shell",
+      "command": "docker compose -f docker-compose-local.yaml down",
+      "problemMatcher": []
+    },
+    {
+      "label": "Compose: статус",
+      "detail": "docker compose -f docker-compose-local.yaml ps",
+      "type": "shell",
+      "command": "docker compose -f docker-compose-local.yaml ps",
+      "problemMatcher": []
+    },
+    {
+      "label": "Compose: логи",
+      "detail": "docker compose -f docker-compose-local.yaml logs -f",
+      "type": "shell",
+      "command": "docker compose -f docker-compose-local.yaml logs -f",
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "Compose: psql в контейнере",
+      "detail": "docker compose exec db psql -U postgres -d postgres",
+      "type": "shell",
+      "command": "docker compose -f docker-compose-local.yaml exec db psql -U postgres -d postgres",
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    }
+  ]
+}
